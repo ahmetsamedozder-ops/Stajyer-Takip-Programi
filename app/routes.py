@@ -418,3 +418,142 @@ def get_attendance():
         ),
         200,
     )
+
+
+admin_bp = Blueprint("admin", __name__, url_prefix="/admin")
+
+
+# Middleware: Admin yetkisini kontrol et
+def admin_required(f):
+    from functools import wraps
+
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != "admin":
+            return jsonify({"error": "Unauthorized"}), 403
+        return f(*args, **kwargs)
+
+    return decorated_function
+
+
+@admin_bp.route("/dashboard", methods=["GET"])
+@login_required
+@admin_required
+def admin_dashboard():
+    total_users = User.query.count()
+    total_stajyers = Stajyer.query.count()
+    total_companies = Company.query.count()
+    total_internships = Internship.query.count()
+    total_activities = DailyActivity.query.count()
+
+    pending_activities = DailyActivity.query.filter_by(status="pending").count()
+    approved_activities = DailyActivity.query.filter_by(status="approved").count()
+    rejected_activities = DailyActivity.query.filter_by(status="rejected").count()
+
+    return (
+        jsonify(
+            {
+                "total_users": total_users,
+                "total_stajyers": total_stajyers,
+                "total_companies": total_companies,
+                "total_internships": total_internships,
+                "total_activities": total_activities,
+                "pending_activities": pending_activities,
+                "approved_activities": approved_activities,
+                "rejected_activities": rejected_activities,
+            }
+        ),
+        200,
+    )
+
+
+@admin_bp.route("/stajyers", methods=["GET"])
+@login_required
+@admin_required
+def get_all_stajyers():
+    stajyers = Stajyer.query.all()
+    return (
+        jsonify(
+            {
+                "total_stajyers": len(stajyers),
+                "stajyers": [
+                    {
+                        "id": s.id,
+                        "user_id": s.user_id,
+                        "full_name": s.full_name,
+                        "student_id": s.student_id,
+                        "university": s.university,
+                    }
+                    for s in stajyers
+                ],
+            }
+        ),
+        200,
+    )
+@admin_bp.route("/companies", methods=["GET"])
+@login_required
+@admin_required
+def get_all_companies():
+    companies = Company.query.all()
+    
+    return jsonify({
+        "total_companies": len(companies),
+        "companies": [
+            {
+                "id": c.id,
+                "user_id": c.user_id,
+                "name": c.name,
+                "location": c.location,
+                "description": c.description
+            } for c in companies
+        ]
+    }), 200
+
+
+@admin_bp.route("/activities", methods=["GET"])
+@login_required
+@admin_required
+def get_all_activities():
+    activities = DailyActivity.query.all()
+    
+    return jsonify({
+        "total_activities": len(activities),
+        "activities": [
+            {
+                "id": a.id,
+                "internship_id": a.internship_id,
+                "date": a.date.isoformat(),
+                "description": a.activity_description,
+                "category": a.category,
+                "status": a.status
+            } for a in activities
+        ]
+    }), 200
+
+
+@admin_bp.route("/activity/<int:activity_id>/approve", methods=["POST"])
+@login_required
+@admin_required
+def admin_approve_activity(activity_id):
+    activity = DailyActivity.query.get(activity_id)
+    if not activity:
+        return jsonify({"error": "Activity not found"}), 404
+    
+    activity.status = "approved"
+    db.session.commit()
+    
+    return jsonify({"message": "Activity approved"}), 200
+
+
+@admin_bp.route("/activity/<int:activity_id>/reject", methods=["POST"])
+@login_required
+@admin_required
+def admin_reject_activity(activity_id):
+    activity = DailyActivity.query.get(activity_id)
+    if not activity:
+        return jsonify({"error": "Activity not found"}), 404
+    
+    activity.status = "rejected"
+    db.session.commit()
+    
+    return jsonify({"message": "Activity rejected"}), 200
