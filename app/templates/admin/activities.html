@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Aktiviteler - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Tüm Aktiviteler</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>İD</th>
+                        <th>Stajyer</th>
+                        <th>Şirket</th>
+                        <th>Tarih</th>
+                        <th>Açıklama</th>
+                        <th>Durum</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Ahmet Özdemir</td>
+                        <td>TechCorp</td>
+                        <td>18.04.2024</td>
+                        <td>Login sayfası</td>
+                        <td><span class="badge bg-success">Onaylandı</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info">Detay</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Fatih Kaplan</td>
+                        <td>DataTech</td>
+                        <td>17.04.2024</td>
+                        <td>Database tasarımı</td>
+                        <td><span class="badge bg-warning">Beklemede</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-success">Onayla</button>
+                            <button class="btn btn-sm btn-danger">Reddet</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Ayşe Yılmaz</td>
+                        <td>WebDev Solutions</td>
+                        <td>16.04.2024</td>
+                        <td>CSS styling</td>
+                        <td><span class="badge bg-danger">Reddedildi</span></td>
+                        <td>
+                            <button class="btn btn-sm btn-info">Detay</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

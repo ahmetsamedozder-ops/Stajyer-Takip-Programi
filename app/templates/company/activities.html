@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block title %}Aktiviteler - Şirket{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Beklemede Aktiviteler</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <a href="#" class="btn btn-primary mb-3">Yeni Aktivite Ekle</a>
+            
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Stajyer</th>
+                        <th>Tarih</th>
+                        <th>Açıklama</th>
+                        <th>Kategori</th>
+                        <th>İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ahmet Özdemir</td>
+                        <td>18.04.2024</td>
+                        <td>Database tasarlandı</td>
+                        <td>Backend</td>
+                        <td>
+                            <button class="btn btn-sm btn-success">Onayla</button>
+                            <button class="btn btn-sm btn-danger">Reddet</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Fatih Kaplan</td>
+                        <td>17.04.2024</td>
+                        <td>UI tasarımı yapıldı</td>
+                        <td>Frontend</td>
+                        <td>
+                            <button class="btn btn-sm btn-success">Onayla</button>
+                            <button class="btn btn-sm btn-danger">Reddet</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

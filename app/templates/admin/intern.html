@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Stajyerler - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Tüm Stajyerler</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>İD</th>
+                        <th>Ad Soyad</th>
+                        <th>Öğrenci No</th>
+                        <th>Üniversite</th>
+                        <th>Email</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Ahmet Özdemir</td>
+                        <td>2020001</td>
+                        <td>İTÜ</td>
+                        <td>ahmet@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Fatih Kaplan</td>
+                        <td>2020002</td>
+                        <td>Boğaziçi</td>
+                        <td>fatih@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Ayşe Yılmaz</td>
+                        <td>2020003</td>
+                        <td>ODTÜ</td>
+                        <td>ayse@example.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

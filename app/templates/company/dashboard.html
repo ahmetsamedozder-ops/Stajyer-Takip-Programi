@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Şirket Paneli{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Şirket Paneli</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>5</h3>
+                    <p>Stajyer</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>23</h3>
+                    <p>Aktivite</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>12</h3>
+                    <p>Onay Bekleniyor</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h3>Son Aktiviteler</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Stajyer</th>
+                        <th>Tarih</th>
+                        <th>Açıklama</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ahmet Özdemir</td>
+                        <td>18.04.2024</td>
+                        <td>Login sayfası tasarladı</td>
+                        <td><span class="badge bg-warning">Beklemede</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

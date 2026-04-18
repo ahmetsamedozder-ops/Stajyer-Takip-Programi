@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Stajyer Paneli{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Stajyer Paneli</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>2</h3>
+                    <p>Staj Yaptığım Şirket</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>45</h3>
+                    <p>Çalışılan Gün</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>360</h3>
+                    <p>Çalışılan Saat</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>28</h3>
+                    <p>Onaylanan Aktivite</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <h3>Aktivitelerim</h3>
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Şirket</th>
+                        <th>Açıklama</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>18.04.2024</td>
+                        <td>TechCorp</td>
+                        <td>Database tasarladım</td>
+                        <td><span class="badge bg-success">Onaylandı</span></td>
+                    </tr>
+                    <tr>
+                        <td>17.04.2024</td>
+                        <td>TechCorp</td>
+                        <td>Backend API yazıldı</td>
+                        <td><span class="badge bg-success">Onaylandı</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <a href="/stajyer/activities" class="btn btn-primary">Tüm Aktivitelerim</a>
+            <a href="/stajyer/attendance" class="btn btn-info">Katılım Kaydı</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

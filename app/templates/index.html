@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}Ana Sayfa{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="text-center mt-5">
+        <h1 class="display-4">Stajyer Takip Programı</h1>
+        <p class="lead">Stajyer günlük aktivitelerini takip edin</p>
+        <hr>
+        <p>
+            <a class="btn btn-primary btn-lg" href="/auth/login" role="button">Giriş Yap</a>
+            <a class="btn btn-success btn-lg" href="/auth/register" role="button">Kayıt Ol</a>
+        </p>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-4 text-center">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Stajyer İçin</h5>
+                    <p>Günlük aktivitelerinizi kaydedin ve takip edin</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Şirket İçin</h5>
+                    <p>Stajyerlerin aktivitelerini onaylayın</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 text-center">
+            <div class="card">
+                <div class="card-body">
+                    <h5>Hoca İçin</h5>
+                    <p>Tüm stajları ve aktiviteleri yönetin</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

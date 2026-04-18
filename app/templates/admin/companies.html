@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Şirketler - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Tüm Şirketler</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>İD</th>
+                        <th>Şirket Adı</th>
+                        <th>Lokasyon</th>
+                        <th>Email</th>
+                        <th>Stajyer Sayısı</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>TechCorp</td>
+                        <td>İstanbul</td>
+                        <td>info@techcorp.com</td>
+                        <td>5</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>DataTech</td>
+                        <td>Ankara</td>
+                        <td>hr@datatech.com</td>
+                        <td>3</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>WebDev Solutions</td>
+                        <td>İzmir</td>
+                        <td>contact@webdevsol.com</td>
+                        <td>4</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

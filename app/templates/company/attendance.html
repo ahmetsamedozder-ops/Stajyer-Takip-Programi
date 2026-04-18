@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Katılım - Şirket{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Katılım Kaydı</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <a href="#" class="btn btn-primary mb-3">Katılım Ekle</a>
+            
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Stajyer</th>
+                        <th>Tarih</th>
+                        <th>Katıldı</th>
+                        <th>Saat</th>
+                        <th>Not</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ahmet Özdemir</td>
+                        <td>18.04.2024</td>
+                        <td><span class="badge bg-success">Evet</span></td>
+                        <td>8</td>
+                        <td>Erken gitti</td>
+                    </tr>
+                    <tr>
+                        <td>Fatih Kaplan</td>
+                        <td>18.04.2024</td>
+                        <td><span class="badge bg-danger">Hayır</span></td>
+                        <td>-</td>
+                        <td>Hastalık</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Katılım - Stajyer{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Katılım Kaydım</h1>
+    
+    <div class="row mt-5">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>45</h3>
+                    <p>Çalışılan Gün</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>360</h3>
+                    <p>Çalışılan Saat</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-md-12">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Şirket</th>
+                        <th>Katıldı</th>
+                        <th>Saat</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>18.04.2024</td>
+                        <td>TechCorp</td>
+                        <td><span class="badge bg-success">Evet</span></td>
+                        <td>8</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
