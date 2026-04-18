@@ -270,3 +270,151 @@ def create_attendance():
     db.session.commit()
 
     return jsonify({"message": "Attendance recorded"}), 201
+
+
+stajyer_bp = Blueprint("stajyer", __name__, url_prefix="/stajyer")
+
+
+# Middleware: Stajyer yetkisini kontrol et
+def stajyer_required(f):
+    from functools import wraps
+
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not current_user.is_authenticated or current_user.role != "stajyer":
+            return jsonify({"error": "Unauthorized"}), 403
+        return f(*args, **kwargs)
+
+    return decorated_function
+
+
+@stajyer_bp.route("/dashboard", methods=["GET"])
+@login_required
+@stajyer_required
+def stajyer_dashboard():
+    stajyer = Stajyer.query.filter_by(user_id=current_user.id).first()
+    if not stajyer:
+        return jsonify({"error": "Stajyer not found"}), 404
+
+    internships = Internship.query.filter_by(stajyer_id=stajyer.id).all()
+
+    total_days = 0
+    total_hours = 0
+    approved_activities = 0
+
+    for internship in internships:
+        attendances = Attendance.query.filter_by(internship_id=internship.id).all()
+        activities = DailyActivity.query.filter_by(
+            internship_id=internship.id, status="approved"
+        ).all()
+
+        total_days += len([a for a in attendances if a.attended])
+        total_hours += sum([a.hours_worked or 0 for a in attendances])
+        approved_activities += len(activities)
+
+    return (
+        jsonify(
+            {
+                "stajyer_id": stajyer.id,
+                "full_name": stajyer.full_name,
+                "student_id": stajyer.student_id,
+                "university": stajyer.university,
+                "total_internships": len(internships),
+                "total_days": total_days,
+                "total_hours": total_hours,
+                "approved_activities": approved_activities,
+                "internships": [
+                    {
+                        "id": i.id,
+                        "company_name": i.company.name,
+                        "start_date": i.start_date.isoformat(),
+                        "end_date": i.end_date.isoformat() if i.end_date else None,
+                        "status": i.status,
+                    }
+                    for i in internships
+                ],
+            }
+        ),
+        200,
+    )
+
+
+@stajyer_bp.route("/activities", methods=["GET"])
+@login_required
+@stajyer_required
+def get_activities():
+    stajyer = Stajyer.query.filter_by(user_id=current_user.id).first()
+    if not stajyer:
+        return jsonify({"error": "Stajyer not found"}), 404
+
+    internships = Internship.query.filter_by(stajyer_id=stajyer.id).all()
+    internship_ids = [i.id for i in internships]
+
+    activities = (
+        DailyActivity.query.filter(DailyActivity.internship_id.in_(internship_ids))
+        .order_by(DailyActivity.date.desc())
+        .all()
+    )
+
+    return (
+        jsonify(
+            {
+                "total_activities": len(activities),
+                "activities": [
+                    {
+                        "id": a.id,
+                        "company_name": a.internship.company.name,
+                        "date": a.date.isoformat(),
+                        "description": a.activity_description,
+                        "category": a.category,
+                        "status": a.status,
+                        "company_notes": a.company_notes,
+                    }
+                    for a in activities
+                ],
+            }
+        ),
+        200,
+    )
+
+
+@stajyer_bp.route("/attendance", methods=["GET"])
+@login_required
+@stajyer_required
+def get_attendance():
+    stajyer = Stajyer.query.filter_by(user_id=current_user.id).first()
+    if not stajyer:
+        return jsonify({"error": "Stajyer not found"}), 404
+
+    internships = Internship.query.filter_by(stajyer_id=stajyer.id).all()
+    internship_ids = [i.id for i in internships]
+
+    attendances = (
+        Attendance.query.filter(Attendance.internship_id.in_(internship_ids))
+        .order_by(Attendance.date.desc())
+        .all()
+    )
+
+    total_days = len([a for a in attendances if a.attended])
+    total_hours = sum([a.hours_worked or 0 for a in attendances])
+
+    return (
+        jsonify(
+            {
+                "total_days": total_days,
+                "total_hours": total_hours,
+                "attendance_records": [
+                    {
+                        "id": a.id,
+                        "company_name": a.internship.company.name,
+                        "date": a.date.isoformat(),
+                        "attended": a.attended,
+                        "hours_worked": a.hours_worked,
+                        "notes": a.notes,
+                    }
+                    for a in attendances
+                ],
+            }
+        ),
+        200,
+    )
