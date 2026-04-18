@@ -21,9 +21,10 @@ def create_app():
         return User.query.get(int(user_id))
 
     # Blueprints
-    from app.routes import main_bp, auth_bp
+    from app.routes import main_bp, auth_bp, company_bp
     app.register_blueprint(main_bp)
     app.register_blueprint(auth_bp)
+    app.register_blueprint(company_bp)
 
     with app.app_context():
         db.create_all()
