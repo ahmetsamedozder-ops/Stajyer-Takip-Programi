@@ -5,24 +5,92 @@
 {% block content %}
 <div class="row justify-content-center">
     <div class="col-md-5">
-        <div class="card">
-            <div class="card-header">
-                <h3>Giriş Yapın</h3>
+        <div class="card mt-5">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0">Giriş Yapın</h3>
             </div>
             <div class="card-body">
-                <form method="POST">
+                <form id="loginForm">
                     <div class="mb-3">
-                        <label>Email</label>
-                        <input type="email" class="form-control" name="email">
+                        <label class="form-label">Email</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                        <small class="text-danger" id="emailError"></small>
                     </div>
                     <div class="mb-3">
-                        <label>Şifre</label>
-                        <input type="password" class="form-control" name="password">
+                        <label class="form-label">Şifre</label>
+                        <input type="password" class="form-control" id="password" name="password" required>
+                        <small class="text-danger" id="passwordError"></small>
                     </div>
-                    <button class="btn btn-primary w-100">Giriş</button>
+                    <div id="generalError" class="alert alert-danger d-none"></div>
+                    <div id="successMessage" class="alert alert-success d-none"></div>
+                    <button type="submit" class="btn btn-primary w-100">Giriş Yap</button>
                 </form>
+            </div>
+            <div class="card-footer text-center">
+                <p>Hesabın yok mu? <a href="/auth/register">Kayıt ol</a></p>
             </div>
         </div>
     </div>
 </div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    
+    const email = document.getElementById('email').value;
+    const password = document.getElementById('password').value;
+    
+    let valid = true;
+    document.getElementById('emailError').textContent = '';
+    document.getElementById('passwordError').textContent = '';
+    document.getElementById('generalError').classList.add('d-none');
+    
+    if (!email) {
+        document.getElementById('emailError').textContent = 'Email gerekli';
+        valid = false;
+    } else if (!email.includes('@')) {
+        document.getElementById('emailError').textContent = 'Geçerli email girin';
+        valid = false;
+    }
+    
+    if (!password) {
+        document.getElementById('passwordError').textContent = 'Şifre gerekli';
+        valid = false;
+    } else if (password.length < 6) {
+        document.getElementById('passwordError').textContent = 'Şifre en az 6 karakter olmalı';
+        valid = false;
+    }
+    
+    if (!valid) return;
+    
+    fetch('/auth/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+            email: email,
+            password: password
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.message && data.user_id) {
+            document.getElementById('successMessage').textContent = 'Giriş başarılı!';
+            document.getElementById('successMessage').classList.remove('d-none');
+            setTimeout(() => {
+                window.location.href = '/';
+            }, 1000);
+        } else {
+            document.getElementById('generalError').textContent = data.error || 'Giriş başarısız';
+            document.getElementById('generalError').classList.remove('d-none');
+        }
+    })
+    .catch(error => {
+        document.getElementById('generalError').textContent = 'Bir hata oluştu: ' + error;
+        document.getElementById('generalError').classList.remove('d-none');
+    });
+});
+</script>
+
 {% endblock %}
