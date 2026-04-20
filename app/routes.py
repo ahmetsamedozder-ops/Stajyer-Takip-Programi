@@ -128,8 +128,47 @@ def company_required(f):
 @company_bp.route("/dashboard", methods=["GET"])
 @login_required
 @company_required
-def dashboard():
-    return render_template("company/dashboard.html")
+def company_dashboard():
+    company = Company.query.filter_by(user_id=current_user.id).first()
+    if not company:
+        return jsonify({"error": "Company not found"}), 404
+
+    pending_activities = (
+        db.session.query(DailyActivity)
+        .join(Internship, DailyActivity.internship_id == Internship.id)
+        .filter(Internship.company_id == company.id, DailyActivity.status == "pending")
+        .order_by(DailyActivity.date.desc())
+        .all()
+    )
+
+    total_activities = (
+        db.session.query(DailyActivity)
+        .join(Internship, DailyActivity.internship_id == Internship.id)
+        .filter(Internship.company_id == company.id)
+        .count()
+    )
+    approved_activities = (
+        db.session.query(DailyActivity)
+        .join(Internship, DailyActivity.internship_id == Internship.id)
+        .filter(Internship.company_id == company.id, DailyActivity.status == "approved")
+        .count()
+    )
+    rejected_activities = (
+        db.session.query(DailyActivity)
+        .join(Internship, DailyActivity.internship_id == Internship.id)
+        .filter(Internship.company_id == company.id, DailyActivity.status == "rejected")
+        .count()
+    )
+
+    return render_template(
+        "company/dashboard.html",
+        company=company,
+        pending_activities=pending_activities,
+        pending_count=len(pending_activities),
+        total_activities=total_activities,
+        approved_activities=approved_activities,
+        rejected_activities=rejected_activities,
+    )
 
 @company_bp.route("/activities", methods=["GET"])
 @login_required
@@ -147,19 +186,43 @@ def company_attendance():
 @login_required
 @stajyer_required
 def stajyer_dashboard():
-    return render_template("stajyer/dashboard.html")
+    stajyer = Stajyer.query.filter_by(user_id=current_user.id).first()
+    if not stajyer:
+        return jsonify({"error": "Stajyer not found"}), 404
+
+    internships = Internship.query.filter_by(stajyer_id=stajyer.id).all()
+    internship_ids = [internship.id for internship in internships]
+
+    attendances = Attendance.query.filter(Attendance.internship_id.in_(internship_ids)).all()
+    approved_activities = DailyActivity.query.filter(
+        DailyActivity.internship_id.in_(internship_ids),
+        DailyActivity.status == "approved",
+    ).all()
+
+    total_days = len([attendance for attendance in attendances if attendance.attended])
+    total_hours = sum([attendance.hours_worked or 0 for attendance in attendances])
+
+    return render_template(
+        "intern/dashboard.html",
+        stajyer=stajyer,
+        internships=internships,
+        total_internships=len(internships),
+        total_days=total_days,
+        total_hours=total_hours,
+        approved_activities=len(approved_activities),
+    )
 
 @stajyer_bp.route("/activities", methods=["GET"])
 @login_required
 @stajyer_required
 def stajyer_activities():
-    return render_template("stajyer/activities.html")
+    return render_template("intern/activities.html")
 
 @stajyer_bp.route("/attendance", methods=["GET"])
 @login_required
 @stajyer_required
 def stajyer_attendance():
-    return render_template("stajyer/attendance.html")
+    return render_template("intern/attendance.html")
 
 @admin_bp.route("/dashboard", methods=["GET"])
 @login_required
@@ -171,7 +234,7 @@ def admin_dashboard():
 @login_required
 @admin_required
 def admin_stajyers():
-    return render_template("admin/stajyers.html")
+    return render_template("admin/intern.html")
 
 @admin_bp.route("/companies", methods=["GET"])
 @login_required

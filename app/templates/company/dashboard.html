@@ -5,29 +5,38 @@
 {% block content %}
 <div class="container">
     <h1>Şirket Paneli</h1>
+    <p class="mb-4"><strong>Şirket Adı:</strong> {{ company.name }}</p>
     
     <div class="row mt-5">
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>5</h3>
-                    <p>Stajyer</p>
+                    <h3>{{ pending_count }}</h3>
+                    <p>Pending Activities</p>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>23</h3>
-                    <p>Aktivite</p>
+                    <h3>{{ total_activities }}</h3>
+                    <p>Total Activities</p>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>12</h3>
-                    <p>Onay Bekleniyor</p>
+                    <h3>{{ approved_activities }}</h3>
+                    <p>Approved</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ rejected_activities }}</h3>
+                    <p>Rejected</p>
                 </div>
             </div>
         </div>
@@ -35,7 +44,7 @@
 
     <div class="row mt-5">
         <div class="col-md-12">
-            <h3>Son Aktiviteler</h3>
+            <h3>Pending Activities</h3>
             <table class="table table-striped">
                 <thead>
                     <tr>
@@ -46,12 +55,18 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for activity in pending_activities %}
                     <tr>
-                        <td>Ahmet Özdemir</td>
-                        <td>18.04.2024</td>
-                        <td>Login sayfası tasarladı</td>
-                        <td><span class="badge bg-warning">Beklemede</span></td>
+                        <td>{{ activity.internship.stajyer.full_name }}</td>
+                        <td>{{ activity.date.strftime("%Y-%m-%d") }}</td>
+                        <td>{{ activity.activity_description }}</td>
+                        <td><span class="badge bg-warning">{{ activity.status }}</span></td>
                     </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">Pending activity bulunamadı.</td>
+                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

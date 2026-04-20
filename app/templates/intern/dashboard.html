@@ -1,40 +1,42 @@
 {% extends "base.html" %}
 
-{% block title %}Stajyer Paneli{% endblock %}
+{% block title %}Stajyer Dashboard{% endblock %}
 
 {% block content %}
 <div class="container">
     <h1>Stajyer Paneli</h1>
-    
-    <div class="row mt-5">
+    <p class="mb-1"><strong>Ad Soyad:</strong> {{ stajyer.full_name }}</p>
+    <p class="mb-4"><strong>Öğrenci No:</strong> {{ stajyer.student_id }}</p>
+
+    <div class="row mt-4">
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>2</h3>
-                    <p>Staj Yaptığım Şirket</p>
+                    <h3>{{ total_internships }}</h3>
+                    <p>Toplam Staj</p>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>45</h3>
-                    <p>Çalışılan Gün</p>
+                    <h3>{{ total_days }}</h3>
+                    <p>Toplam Gün</p>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>360</h3>
-                    <p>Çalışılan Saat</p>
+                    <h3>{{ total_hours }}</h3>
+                    <p>Toplam Saat</p>
                 </div>
             </div>
         </div>
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>28</h3>
+                    <h3>{{ approved_activities }}</h3>
                     <p>Onaylanan Aktivite</p>
                 </div>
             </div>
@@ -43,38 +45,41 @@
 
     <div class="row mt-5">
         <div class="col-md-12">
-            <h3>Aktivitelerim</h3>
-            <table class="table table-striped">
-                <thead>
-                    <tr>
-                        <th>Tarih</th>
-                        <th>Şirket</th>
-                        <th>Açıklama</th>
-                        <th>Durum</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>18.04.2024</td>
-                        <td>TechCorp</td>
-                        <td>Database tasarladım</td>
-                        <td><span class="badge bg-success">Onaylandı</span></td>
-                    </tr>
-                    <tr>
-                        <td>17.04.2024</td>
-                        <td>TechCorp</td>
-                        <td>Backend API yazıldı</td>
-                        <td><span class="badge bg-success">Onaylandı</span></td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
-    <div class="row mt-5">
-        <div class="col-md-12">
-            <a href="/stajyer/activities" class="btn btn-primary">Tüm Aktivitelerim</a>
-            <a href="/stajyer/attendance" class="btn btn-info">Katılım Kaydı</a>
+            <h3>Staj Listesi</h3>
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Şirket</th>
+                            <th>Başlangıç</th>
+                            <th>Bitiş</th>
+                            <th>Durum</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for internship in internships %}
+                        <tr>
+                            <td>{{ internship.id }}</td>
+                            <td>{{ internship.company.name }}</td>
+                            <td>{{ internship.start_date.strftime("%Y-%m-%d") }}</td>
+                            <td>
+                                {% if internship.end_date %}
+                                    {{ internship.end_date.strftime("%Y-%m-%d") }}
+                                {% else %}
+                                    -
+                                {% endif %}
+                            </td>
+                            <td>{{ internship.status }}</td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="5" class="text-center">Kayıtlı staj bulunamadı.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
         </div>
     </div>
 </div>
