@@ -11,35 +11,25 @@
             <table class="table table-striped">
                 <thead>
                     <tr>
-                        <th>İD</th>
+                        <th>ID</th>
                         <th>Ad Soyad</th>
                         <th>Öğrenci No</th>
                         <th>Üniversite</th>
-                        <th>Email</th>
                     </tr>
                 </thead>
                 <tbody>
+                    {% for stajyer in stajyers %}
                     <tr>
-                        <td>1</td>
-                        <td>Ahmet Özdemir</td>
-                        <td>2020001</td>
-                        <td>İTÜ</td>
-                        <td>ahmet@example.com</td>
+                        <td>{{ stajyer.id }}</td>
+                        <td>{{ stajyer.full_name }}</td>
+                        <td>{{ stajyer.student_id }}</td>
+                        <td>{{ stajyer.university }}</td>
                     </tr>
+                    {% else %}
                     <tr>
-                        <td>2</td>
-                        <td>Fatih Kaplan</td>
-                        <td>2020002</td>
-                        <td>Boğaziçi</td>
-                        <td>fatih@example.com</td>
+                        <td colspan="4" class="text-center">Stajyer bulunamadı.</td>
                     </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Ayşe Yılmaz</td>
-                        <td>2020003</td>
-                        <td>ODTÜ</td>
-                        <td>ayse@example.com</td>
-                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

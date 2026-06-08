@@ -1,114 +1,95 @@
 {% extends "base.html" %}
-
-{% block title %}Kayıt{% endblock %}
-
+{% block title %}Kayıt Ol{% endblock %}
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card mt-5">
-            <div class="card-header bg-success text-white">
-                <h3 class="mb-0">Kayıt Olun</h3>
-            </div>
-            <div class="card-body">
-                <form id="registerForm">
-                    <div class="mb-3">
-                        <label class="form-label">Email</label>
-                        <input type="email" class="form-control" id="email" name="email" required>
-                        <small class="text-danger" id="emailError"></small>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm" style="border-top: 4px solid #6b5b95;">
+                <div class="card-header" style="background: #6b5b95; color: white;">
+                    <h4 class="mb-0">Yeni Hesap Oluştur</h4>
+                </div>
+                <div class="card-body p-5">
+
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        <i class="fas fa-exclamation-circle"></i> {{ error }}
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">Şifre</label>
-                        <input type="password" class="form-control" id="password" name="password" required>
-                        <small class="text-danger" id="passwordError"></small>
-                    </div>
-                    <div class="mb-3">
-                        <label class="form-label">Rol</label>
-                        <select class="form-control" id="role" name="role" required>
-                            <option value="">Seç</option>
-                            <option value="stajyer">Stajyer</option>
-                            <option value="company">Şirket</option>
-                            <option value="admin">Admin</option>
-                        </select>
-                        <small class="text-danger" id="roleError"></small>
-                    </div>
-                    <div id="generalError" class="alert alert-danger d-none"></div>
-                    <div id="successMessage" class="alert alert-success d-none"></div>
-                    <button type="submit" class="btn btn-success w-100">Kayıt Ol</button>
-                </form>
-            </div>
-            <div class="card-footer text-center">
-                <p>Zaten hesabın var mı? <a href="/auth/login">Giriş yap</a></p>
+                    {% endif %}
+
+                    <form method="POST" enctype="application/x-www-form-urlencoded">
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Email</strong></label>
+                            <input type="email" name="email" class="form-control" placeholder="ornek@gmail.com" required>
+
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Şifre</strong></label>
+                            <input type="password" name="password" class="form-control" placeholder="En az 6 karakter" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Rol Seç</strong></label>
+                            <select name="role" id="roleSelect" class="form-select" required onchange="updateFields()">
+                                <option value="">-- Seç --</option>
+                                <option value="stajyer">Stajyer (Öğrenci)</option>
+                                <option value="company">Şirket</option>
+                            </select>
+                        </div>
+                        
+                        <!-- STAJYER ALANLARI -->
+                        <div id="stajyerFields" style="display: none;">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Ad Soyad</strong></label>
+                                <input type="text" name="full_name" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Öğrenci No</strong></label>
+                                <input type="text" name="student_id" class="form-control">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Üniversite</strong></label>
+                                <input type="text" name="university" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <!-- COMPANY ALANLARI -->
+                        <div id="companyFields" style="display: none;">
+                            <div class="mb-3">
+                                <label class="form-label"><strong>Şirket Adı</strong></label>
+                                <input type="text" name="company_name" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn w-100 mb-3" style="background: #6b5b95; color: white; font-weight: 600;">Kayıt Ol</button>
+                    </form>
+                    
+                    <hr>
+                    <p class="text-center">
+                        Hesabın var mı? <a href="/auth/login" style="color: #6b5b95; text-decoration: none; font-weight: 600;">Giriş Yap</a>
+                    </p>
+                </div>
             </div>
         </div>
     </div>
 </div>
 
 <script>
-document.getElementById('registerForm').addEventListener('submit', function(e) {
-    e.preventDefault();
+function updateFields() {
+    const role = document.getElementById('roleSelect').value;
+    const stajyerFields = document.getElementById('stajyerFields');
+    const companyFields = document.getElementById('companyFields');
     
-    const email = document.getElementById('email').value;
-    const password = document.getElementById('password').value;
-    const role = document.getElementById('role').value;
+    stajyerFields.style.display = role === 'stajyer' ? 'block' : 'none';
+    companyFields.style.display = role === 'company' ? 'block' : 'none';
     
-    let valid = true;
-    document.getElementById('emailError').textContent = '';
-    document.getElementById('passwordError').textContent = '';
-    document.getElementById('roleError').textContent = '';
-    document.getElementById('generalError').classList.add('d-none');
-    
-    if (!email) {
-        document.getElementById('emailError').textContent = 'Email gerekli';
-        valid = false;
-    } else if (!email.includes('@')) {
-        document.getElementById('emailError').textContent = 'Geçerli email girin';
-        valid = false;
-    }
-    
-    if (!password) {
-        document.getElementById('passwordError').textContent = 'Şifre gerekli';
-        valid = false;
-    } else if (password.length < 6) {
-        document.getElementById('passwordError').textContent = 'Şifre en az 6 karakter olmalı';
-        valid = false;
-    }
-    
-    if (!role) {
-        document.getElementById('roleError').textContent = 'Rol seçin';
-        valid = false;
-    }
-    
-    if (!valid) return;
-    
-    fetch('/auth/register', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({
-            email: email,
-            password: password,
-            role: role
-        })
-    })
-    .then(response => response.json())
-    .then(data => {
-        if (data.message) {
-            document.getElementById('successMessage').textContent = 'Kayıt başarılı! Giriş yapabilirsiniz.';
-            document.getElementById('successMessage').classList.remove('d-none');
-            setTimeout(() => {
-                window.location.href = '/auth/login';
-            }, 1000);
-        } else {
-            document.getElementById('generalError').textContent = data.error || 'Kayıt başarısız';
-            document.getElementById('generalError').classList.remove('d-none');
-        }
-    })
-    .catch(error => {
-        document.getElementById('generalError').textContent = 'Bir hata oluştu: ' + error;
-        document.getElementById('generalError').classList.remove('d-none');
+    document.querySelectorAll('#stajyerFields input').forEach(input => {
+        input.required = role === 'stajyer';
     });
-});
+    document.querySelectorAll('#companyFields input').forEach(input => {
+        input.required = role === 'company';
+    });
+}
 </script>
 
 {% endblock %}

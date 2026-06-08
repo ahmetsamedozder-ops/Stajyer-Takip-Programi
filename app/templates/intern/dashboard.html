@@ -1,86 +1,328 @@
 {% extends "base.html" %}
-
 {% block title %}Stajyer Dashboard{% endblock %}
-
 {% block content %}
-<div class="container">
-    <h1>Stajyer Paneli</h1>
-    <p class="mb-1"><strong>Ad Soyad:</strong> {{ stajyer.full_name }}</p>
-    <p class="mb-4"><strong>Öğrenci No:</strong> {{ stajyer.student_id }}</p>
+<div class="container mt-5">
+    <div style="margin-bottom: 40px;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: #6b5b95; margin-bottom: 10px;">
+            <i class="fas fa-graduation-cap"></i> Stajyer Paneli
+        </h1>
+        <p style="font-size: 1.1rem; color: #666; margin: 0;">
+            <strong>Ad Soyad:</strong> {{ stajyer.full_name }} | <strong>Öğrenci No:</strong> {{ stajyer.student_id }} | <strong>Üniversite:</strong> {{ stajyer.university }}
+        </p>
+        <a href="/stajyer/profile" class="btn" style="background: #6b5b95; color: white; margin-top: 15px; padding: 8px 15px; font-size: 0.95rem;">
+            <i class="fas fa-edit"></i> Profil Düzenle
+        </a>
+        <a href="/stajyer/certificate" class="btn" style="background: #27ae60; color: white; margin-top: 15px; margin-left: 10px; padding: 8px 15px; font-size: 0.95rem;">
+            <i class="fas fa-file-pdf"></i> PDF Sertifika İndir
+        </a>
+    </div>
 
-    <div class="row mt-4">
-        <div class="col-md-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>{{ total_internships }}</h3>
-                    <p>Toplam Staj</p>
+    <div class="row g-3 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm stat-card" style="border-left: 4px solid #4a5fd8;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #4a5fd8;">{{ total_internships }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Staj</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>{{ total_days }}</h3>
-                    <p>Toplam Gün</p>
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm stat-card" style="border-left: 4px solid #11998e;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #11998e;">{{ total_days }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Gün</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>{{ total_hours }}</h3>
-                    <p>Toplam Saat</p>
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm stat-card" style="border-left: 4px solid #f39c12;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #f39c12;">{{ total_hours }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Saat</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-3">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>{{ approved_activities }}</h3>
-                    <p>Onaylanan Aktivite</p>
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm stat-card" style="border-left: 4px solid #27ae60;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #27ae60;">{{ approved_activities }}</h2>
+                    <p style="color: #666; margin: 0;">Onaylanan Aktivite</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row mt-5">
-        <div class="col-md-12">
-            <h3>Staj Listesi</h3>
-            <div class="table-responsive">
-                <table class="table table-striped">
-                    <thead>
+    <div class="card mb-5 border-0 shadow-sm" style="border-top: 4px solid #f39c12;">
+        <div class="card-header" style="background: #f39c12; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-plus-circle"></i> Yeni Aktivite Ekle</h5>
+        </div>
+        <div class="card-body">
+            <form id="activityForm" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label" style="font-weight: 600;">Tarih</label>
+                        <input type="text" name="date" class="form-control" placeholder="GG.AA.YYYY" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" style="font-weight: 600;">Açıklama</label>
+                        <input type="text" name="description" class="form-control" placeholder="Yaptığınız işi yazın" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn w-100" style="background: #f39c12; color: white; font-weight: 600; border-radius: 8px; border: none;">Ekle</button>
+                    </div>
+                </div>
+                <input type="hidden" name="category" value="Other">
+            </form>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h3 style="margin-bottom: 20px; color: #333; font-weight: 700;">
+            <i class="fas fa-list-check"></i> Aktivitelerim
+        </h3>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #6b5b95; color: white;">
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Açıklama</th>
+                        <th>Durum</th>
+                        <th>İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody id="activitiesList">
+                    {% for activity in activities %}
+                    <tr data-activity-id="{{ activity.id }}">
+                        <td>{{ activity.date.strftime("%d.%m.%Y") if activity.date else "-" }}</td>
+                        <td>{{ activity.activity_description }}</td>
+                        <td>
+                            {% if activity.status == "pending" %}
+                                <span class="badge bg-warning">BEKLEMEDE</span>
+                            {% elif activity.status == "approved" %}
+                                <span class="badge bg-success">ONAYLANDI</span>
+                            {% else %}
+                                <span class="badge bg-danger">REDDEDİLDİ</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if activity.status == "pending" %}
+                                <button class="btn btn-sm btn-warning edit-btn" data-id="{{ activity.id }}" data-date="{{ activity.date }}" data-desc="{{ activity.activity_description }}">
+                                    <i class="fas fa-edit"></i> Düzenle
+                                </button>
+                                <button class="btn btn-sm btn-danger delete-btn" data-id="{{ activity.id }}">
+                                    <i class="fas fa-trash"></i> Sil
+                                </button>
+                            {% else %}
+                                <span class="text-muted">-</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    {% if internships %}
+    <div class="card mb-5 border-0 shadow-sm" style="border-top: 4px solid #11998e;">
+        <div class="card-header" style="background: #11998e; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-clock"></i> Devam Kaydı Ekle</h5>
+        </div>
+        <div class="card-body">
+            <form action="/stajyer/attendance/create" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <label class="form-label" style="font-weight: 600;">Tarih</label>
+                        <input type="text" name="date" class="form-control" placeholder="GG.AA.YYYY" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" style="font-weight: 600;">Giriş Saati</label>
+                        <input type="text" name="check_in" class="form-control" placeholder="SS:DD" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" style="font-weight: 600;">Çıkış Saati</label>
+                        <input type="text" name="check_out" class="form-control" placeholder="SS:DD" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn w-100" style="background: #11998e; color: white; font-weight: 600; border-radius: 8px; border: none;">Ekle</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <h3 style="margin-bottom: 20px; color: #333; font-weight: 700;">
+            <i class="fas fa-clock"></i> Devam Kayıtlarım
+        </h3>
+        <div class="table-responsive">
+            <table class="table table-hover">
+                <thead style="background: #6b5b95; color: white;">
+                    <tr>
+                        <th>Tarih</th>
+                        <th>Giriş</th>
+                        <th>Çıkış</th>
+                        <th>Toplam Saat</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for internship in internships %}
+                        {% for att in internship.attendances %}
                         <tr>
-                            <th>ID</th>
-                            <th>Şirket</th>
-                            <th>Başlangıç</th>
-                            <th>Bitiş</th>
-                            <th>Durum</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {% for internship in internships %}
-                        <tr>
-                            <td>{{ internship.id }}</td>
-                            <td>{{ internship.company.name }}</td>
-                            <td>{{ internship.start_date.strftime("%Y-%m-%d") }}</td>
+                            <td>{{ att.date.strftime("%d.%m.%Y") if att.date else "-" }}</td>
+                            <td>{{ att.check_in.strftime("%H:%M") if att.check_in else "-" }}</td>
+                            <td>{{ att.check_out.strftime("%H:%M") if att.check_out else "-" }}</td>
+                            <td>{{ att.hours_worked if att.hours_worked else "-" }}</td>
                             <td>
-                                {% if internship.end_date %}
-                                    {{ internship.end_date.strftime("%Y-%m-%d") }}
+                                {% if att.status == "pending" %}
+                                    <span class="badge bg-warning text-dark">Beklemede</span>
+                                {% elif att.status == "approved" %}
+                                    <span class="badge bg-success">Onaylandı</span>
                                 {% else %}
-                                    -
+                                    <span class="badge bg-danger">Reddedildi</span>
                                 {% endif %}
                             </td>
-                            <td>{{ internship.status }}</td>
-                        </tr>
-                        {% else %}
-                        <tr>
-                            <td colspan="5" class="text-center">Kayıtlı staj bulunamadı.</td>
                         </tr>
                         {% endfor %}
-                    </tbody>
-                </table>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted">Devam kaydı bulunmamaktadır.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning mb-5">
+        <i class="fas fa-exclamation-triangle"></i> Staj atamanız bulunmamaktadır. Devam kaydı ekleyebilmek için önce staj ataması yapılmalıdır.
+    </div>
+    {% endif %}
+
+</div>
+
+<style>
+.card { border-radius: 12px !important; transition: all 0.3s ease !important; }
+.card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important; }
+.table-hover tbody tr:hover { background-color: #f8f9fa; }
+</style>
+
+<div class="modal fade" id="editModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header" style="background: #6b5b95; color: white;">
+                <h5 class="modal-title">Aktivite Düzenle</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600;">Tarih</label>
+                    <input type="text" id="editDate" class="form-control" placeholder="GG.AA.YYYY">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" style="font-weight: 600;">Açıklama</label>
+                    <textarea id="editDesc" class="form-control" rows="3"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                <button type="button" id="editSaveBtn" class="btn" style="background: #6b5b95; color: white;">Kaydet</button>
             </div>
         </div>
     </div>
 </div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.getElementById('activityForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const formData = new FormData(e.target);
+    try {
+        const response = await fetch('/stajyer/activity/create', { method: 'POST', body: formData });
+        const data = await response.json();
+        if (response.ok) {
+            await updateStats();
+            await updateActivitiesList();
+            e.target.reset();
+            alert('Aktivite eklendi!');
+        } else {
+            alert(data.error || 'Hata olustu!');
+        }
+    } catch (error) { console.error('Error:', error); }
+});
+
+async function updateStats() {
+    try {
+        const response = await fetch('/stajyer/stats');
+        const data = await response.json();
+        const cards = document.querySelectorAll('.stat-card');
+        cards[0].querySelector('h2').textContent = data.total_internships;
+        cards[1].querySelector('h2').textContent = data.total_days;
+        cards[2].querySelector('h2').textContent = data.total_hours;
+        cards[3].querySelector('h2').textContent = data.approved_activities;
+    } catch (error) { console.error('Stats error:', error); }
+}
+
+async function updateActivitiesList() {
+    try {
+        const response = await fetch('/stajyer/activities/list');
+        const data = await response.json();
+        const tbody = document.getElementById('activitiesList');
+        tbody.innerHTML = '';
+        if (!data.activities || data.activities.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted">Aktivite bulunmamaktadir</td></tr>';
+            return;
+        }
+        data.activities.forEach(activity => {
+            let status = '';
+            if (activity.status === 'pending') status = '<span class="badge bg-warning">BEKLEMEDE</span>';
+            else if (activity.status === 'approved') status = '<span class="badge bg-success">ONAYLANDI</span>';
+            else status = '<span class="badge bg-danger">REDDEDILDI</span>';
+            let buttons = '<span class="text-muted">-</span>';
+            if (activity.status === 'pending') {
+                buttons = `<button class="btn btn-sm btn-warning edit-btn" data-id="${activity.id}" data-date="${activity.date}" data-desc="${activity.description}"><i class="fas fa-edit"></i> Duzenle</button>
+                <button class="btn btn-sm btn-danger delete-btn" data-id="${activity.id}"><i class="fas fa-trash"></i> Sil</button>`;
+            }
+            tbody.innerHTML += `<tr data-activity-id="${activity.id}"><td>${activity.date.split('-').reverse().join('.')}</td><td>${activity.description}</td><td>${status}</td><td>${buttons}</td></tr>`;
+        });
+    } catch (error) { console.error('Activities error:', error); }
+}
+
+document.addEventListener('click', async (e) => {
+    const target = e.target.closest('.delete-btn, .edit-btn');
+    if (!target) return;
+    if (target.classList.contains('delete-btn')) {
+        const id = target.dataset.id;
+        if (!confirm('Silmek istediginize emin misiniz?')) return;
+        try {
+            const response = await fetch(`/stajyer/activity/${id}/delete`, { method: 'DELETE' });
+            if (response.ok) { await updateActivitiesList(); await updateStats(); alert('Aktivite silindi!'); }
+        } catch (error) { console.error('Error:', error); }
+    }
+    if (target.classList.contains('edit-btn')) {
+        const id = target.dataset.id;
+        const date = target.dataset.date;
+        const desc = target.dataset.desc;
+        document.getElementById('editDate').value = date.split('-').reverse().join('.');
+        document.getElementById('editDesc').value = desc;
+        const modal = new bootstrap.Modal(document.getElementById('editModal'));
+        modal.show();
+        document.getElementById('editSaveBtn').onclick = async () => {
+            const newDate = document.getElementById('editDate').value;
+            const newDesc = document.getElementById('editDesc').value;
+            if (!newDate || !newDesc) return;
+            const formData = new FormData();
+            formData.append('date', newDate);
+            formData.append('description', newDesc);
+            try {
+                const response = await fetch(`/stajyer/activity/${id}/update`, { method: 'POST', body: formData });
+                if (response.ok) { modal.hide(); await updateActivitiesList(); }
+            } catch (error) { console.error('Error:', error); }
+        };
+    }
+});
+</script>
 {% endblock %}

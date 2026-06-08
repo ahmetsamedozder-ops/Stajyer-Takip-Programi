@@ -22,6 +22,14 @@ class User(UserMixin, db.Model):
     role = db.Column(db.String(20), nullable=False)
     created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
 
+    def set_password(self, password):
+        from werkzeug.security import generate_password_hash
+        self.password_hash = generate_password_hash(password)
+    
+    def check_password(self, password):
+        from werkzeug.security import check_password_hash
+        return check_password_hash(self.password_hash, password)
+
     company = db.relationship(
         "Company",
         back_populates="user",
@@ -143,6 +151,26 @@ class DailyActivity(db.Model):
     internship = db.relationship("Internship", back_populates="daily_activities")
 
 
+class EvaluationLetter(db.Model):
+    __tablename__ = "evaluation_letters"
+
+    id = db.Column(db.Integer, primary_key=True)
+    internship_id = db.Column(db.Integer, db.ForeignKey("internships.id", ondelete="CASCADE"), nullable=False)
+    evaluation_text = db.Column(db.Text, nullable=False)
+    performance_score = db.Column(db.Integer, nullable=False)
+    devam_durumu = db.Column(db.Integer, nullable=True)
+    is_disiplini = db.Column(db.Integer, nullable=True)
+    isyeri_kurallari = db.Column(db.Integer, nullable=True)
+    iletisim = db.Column(db.Integer, nullable=True)
+    kendini_gelistirme = db.Column(db.Integer, nullable=True)
+    sorumluluk = db.Column(db.Integer, nullable=True)
+    ise_uyum = db.Column(db.Integer, nullable=True)
+    genel_performans = db.Column(db.Integer, nullable=True)
+    created_at = db.Column(db.DateTime, nullable=False, default=datetime.utcnow)
+
+    internship = db.relationship("Internship", backref="evaluations")
+
+
 class Attendance(db.Model):
     __tablename__ = "attendances"
 
@@ -154,7 +182,10 @@ class Attendance(db.Model):
     )
     date = db.Column(db.Date, nullable=False)
     attended = db.Column(db.Boolean, nullable=False, default=False)
+    check_in = db.Column(db.Time, nullable=True)
+    check_out = db.Column(db.Time, nullable=True)
     hours_worked = db.Column(db.Float)
     notes = db.Column(db.String(500))
+    status = db.Column(db.String(20), nullable=False, default="pending")
 
     internship = db.relationship("Internship", back_populates="attendances")

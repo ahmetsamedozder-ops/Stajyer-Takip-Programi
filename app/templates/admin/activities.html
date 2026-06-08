@@ -1,63 +1,149 @@
 {% extends "base.html" %}
-
 {% block title %}Aktiviteler - Admin{% endblock %}
-
 {% block content %}
-<div class="container">
-    <h1>Tüm Aktiviteler</h1>
-    
-    <div class="row mt-5">
-        <div class="col-md-12">
-            <table class="table table-striped">
-                <thead>
+<div class="container mt-5">
+    <div style="margin-bottom: 30px; display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 style="font-size: 2rem; font-weight: 800; color: #6b5b95; margin-bottom: 5px;">
+                <i class="fas fa-list-check"></i> {{ secili_stajyer }} - Detaylar
+            </h1>
+            <p style="color: #666; margin: 0;">{{ secili_sirket }}</p>
+        </div>
+        <div>
+            <a href="/admin/dashboard" class="btn" style="background: #6b5b95; color: white; font-weight: 600;">
+                <i class="fas fa-arrow-left"></i> Panele Dön
+            </a>
+            {% if secili_stajyer_id %}
+            <a href="/admin/stajyer/{{ secili_stajyer_id }}/report" class="btn ms-2" style="background: #27ae60; color: white; font-weight: 600;">
+                <i class="fas fa-file-pdf"></i> Rapor İndir
+            </a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Aktivite Listesi -->
+    <div class="card mb-5 border-0 shadow-sm">
+        <div class="card-header" style="background: #6b5b95; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-list"></i> Aktivite Listesi <span class="badge bg-light text-dark ms-2">{{ activities|length }}</span></h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background: #f8f9fa;">
                     <tr>
-                        <th>İD</th>
-                        <th>Stajyer</th>
-                        <th>Şirket</th>
-                        <th>Tarih</th>
+                        <th class="ps-3">Tarih</th>
                         <th>Açıklama</th>
                         <th>Durum</th>
-                        <th>İşlem</th>
                     </tr>
                 </thead>
                 <tbody>
+                    {% for activity in activities %}
                     <tr>
-                        <td>1</td>
-                        <td>Ahmet Özdemir</td>
-                        <td>TechCorp</td>
-                        <td>18.04.2024</td>
-                        <td>Login sayfası</td>
-                        <td><span class="badge bg-success">Onaylandı</span></td>
+                        <td class="ps-3">{{ activity.date.strftime("%d.%m.%Y") if activity.date else "-" }}</td>
+                        <td>{{ activity.activity_description }}</td>
                         <td>
-                            <button class="btn btn-sm btn-info">Detay</button>
+                            {% if activity.status == "approved" %}
+                                <span class="badge bg-success">Onaylandı</span>
+                            {% elif activity.status == "rejected" %}
+                                <span class="badge bg-danger">Reddedildi</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Beklemede</span>
+                            {% endif %}
                         </td>
                     </tr>
+                    {% else %}
                     <tr>
-                        <td>2</td>
-                        <td>Fatih Kaplan</td>
-                        <td>DataTech</td>
-                        <td>17.04.2024</td>
-                        <td>Database tasarımı</td>
-                        <td><span class="badge bg-warning">Beklemede</span></td>
-                        <td>
-                            <button class="btn btn-sm btn-success">Onayla</button>
-                            <button class="btn btn-sm btn-danger">Reddet</button>
-                        </td>
+                        <td colspan="3" class="text-center text-muted py-4">Aktivite bulunamadı.</td>
                     </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>Ayşe Yılmaz</td>
-                        <td>WebDev Solutions</td>
-                        <td>16.04.2024</td>
-                        <td>CSS styling</td>
-                        <td><span class="badge bg-danger">Reddedildi</span></td>
-                        <td>
-                            <button class="btn btn-sm btn-info">Detay</button>
-                        </td>
-                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>
     </div>
+
+    <!-- Devam Kayıtları -->
+    <div class="card mb-5 border-0 shadow-sm">
+        <div class="card-header" style="background: #11998e; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-clock"></i> Devam Kayıtları</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th class="ps-3">Tarih</th>
+                        <th>Giriş</th>
+                        <th>Çıkış</th>
+                        <th>Toplam Saat</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for att in attendances %}
+                    <tr>
+                        <td class="ps-3">{{ att.date.strftime("%d.%m.%Y") if att.date else "-" }}</td>
+                        <td>{{ att.check_in.strftime("%H:%M") if att.check_in else "-" }}</td>
+                        <td>{{ att.check_out.strftime("%H:%M") if att.check_out else "-" }}</td>
+                        <td>{{ att.hours_worked if att.hours_worked else "-" }}</td>
+                        <td>
+                            {% if att.status == "approved" %}
+                                <span class="badge bg-success">Onaylandı</span>
+                            {% elif att.status == "rejected" %}
+                                <span class="badge bg-danger">Reddedildi</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Beklemede</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-4">Devam kaydı bulunamadı.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Staj Değerlendirmeleri -->
+    <div class="card mb-5 border-0 shadow-sm">
+        <div class="card-header" style="background: #6b5b95; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-star"></i> Staj Değerlendirmeleri</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead style="background: #f8f9fa;">
+                    <tr>
+                        <th class="ps-3">Tarih</th>
+                        <th>Performans</th>
+                        <th>Değerlendirme</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for ev in evaluations %}
+                    <tr>
+                        <td class="ps-3">{{ ev.created_at.strftime("%d.%m.%Y") }}</td>
+                        <td>
+                            <small class="text-muted">
+                                Devam: {{ ev.devam_durumu }}/5 |
+                                İş Disiplini: {{ ev.is_disiplini }}/5 |
+                                İşyeri Kuralları: {{ ev.isyeri_kurallari }}/5 |
+                                İletişim: {{ ev.iletisim }}/5 |
+                                Kendini Geliştirme: {{ ev.kendini_gelistirme }}/5 |
+                                Sorumluluk: {{ ev.sorumluluk }}/5 |
+                                İşe Uyum: {{ ev.ise_uyum }}/5 |
+                                Genel Performans: {{ ev.genel_performans }}/5
+                            </small>
+                        </td>
+                        <td>{{ ev.evaluation_text }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="3" class="text-center text-muted py-4">Değerlendirme bulunamadı.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
 </div>
 {% endblock %}

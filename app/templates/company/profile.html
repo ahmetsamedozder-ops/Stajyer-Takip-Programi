@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Şirket Profili{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm" style="border-top: 4px solid #6b5b95;">
+                <div class="card-header" style="background: #6b5b95; color: white;">
+                    <h4 class="mb-0">Şirket Profili</h4>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST" action="/company/profile">
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Email (Değiştirilemez)</strong></label>
+                            <input type="email" class="form-control" value="{{ current_user.email }}" disabled style="background: #f8f9fa;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Şirket Adı</strong></label>
+                            <input type="text" name="company_name" class="form-control" value="{{ company.name or '' }}" required>
+                        </div>
+
+                        <button type="submit" class="btn w-100 mb-2" style="background: #6b5b95; color: white; font-weight: 600;">Kaydet</button>
+                        <a href="/company/dashboard" class="btn btn-secondary w-100 mb-3">Vazgeç</a>
+                        <hr>
+                        <a href="#" onclick="if(confirm('Hesabınız silinecek. Emin misiniz?')){window.location.href='/auth/delete-account'}" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-trash"></i> Hesabımı Sil
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

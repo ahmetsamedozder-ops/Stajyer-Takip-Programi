@@ -14,32 +14,22 @@
                         <th>İD</th>
                         <th>Şirket Adı</th>
                         <th>Lokasyon</th>
-                        <th>Email</th>
-                        <th>Stajyer Sayısı</th>
+                        <th>Açıklama</th>
                     </tr>
                 </thead>
                 <tbody>
+                    {% for company in companies %}
                     <tr>
-                        <td>1</td>
-                        <td>TechCorp</td>
-                        <td>İstanbul</td>
-                        <td>info@techcorp.com</td>
-                        <td>5</td>
+                        <td>{{ company.id }}</td>
+                        <td>{{ company.name }}</td>
+                        <td>{{ company.location or "-" }}</td>
+                        <td>{{ company.description or "-" }}</td>
                     </tr>
+                    {% else %}
                     <tr>
-                        <td>2</td>
-                        <td>DataTech</td>
-                        <td>Ankara</td>
-                        <td>hr@datatech.com</td>
-                        <td>3</td>
+                        <td colspan="4" class="text-center">Şirket bulunamadı.</td>
                     </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>WebDev Solutions</td>
-                        <td>İzmir</td>
-                        <td>contact@webdevsol.com</td>
-                        <td>4</td>
-                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

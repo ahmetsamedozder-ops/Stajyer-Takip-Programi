@@ -5,8 +5,44 @@
 {% block content %}
 <div class="container">
     <h1>Aktivitelerim</h1>
+    <p class="mb-4"><strong>Stajyer:</strong> {{ stajyer.full_name }}</p>
     
     <div class="row mt-5">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ total_activities }}</h3>
+                    <p>Toplam Aktivite</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ pending_count }}</h3>
+                    <p>Beklemede</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ approved_count }}</h3>
+                    <p>Onaylandı</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ rejected_count }}</h3>
+                    <p>Reddedildi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
         <div class="col-md-12">
             <a href="#" class="btn btn-primary mb-3">Yeni Aktivite Ekle</a>
             
@@ -21,20 +57,27 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for activity in activities %}
                     <tr>
-                        <td>18.04.2024</td>
-                        <td>TechCorp</td>
-                        <td>Login sayfası tasarlandı</td>
-                        <td>Frontend</td>
-                        <td><span class="badge bg-success">Onaylandı</span></td>
+                        <td>{{ activity.date.strftime("%d.%m.%Y") }}</td>
+                        <td>{{ activity.internship.company.name }}</td>
+                        <td>{{ activity.activity_description }}</td>
+                        <td>{{ activity.category }}</td>
+                        <td>
+                            {% if activity.status == "pending" %}
+                                <span class="badge bg-warning">Beklemede</span>
+                            {% elif activity.status == "approved" %}
+                                <span class="badge bg-success">Onaylandı</span>
+                            {% else %}
+                                <span class="badge bg-danger">Reddedildi</span>
+                            {% endif %}
+                        </td>
                     </tr>
+                    {% else %}
                     <tr>
-                        <td>17.04.2024</td>
-                        <td>TechCorp</td>
-                        <td>Database oluşturuldu</td>
-                        <td>Backend</td>
-                        <td><span class="badge bg-warning">Beklemede</span></td>
+                        <td colspan="5" class="text-center">Aktivite kaydı bulunamadı.</td>
                     </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

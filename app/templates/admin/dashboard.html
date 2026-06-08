@@ -1,98 +1,252 @@
 {% extends "base.html" %}
-
-{% block title %}Admin Paneli{% endblock %}
-
+{% block title %}Admin Dashboard{% endblock %}
 {% block content %}
-<div class="container">
-    <h1>Admin Paneli</h1>
-    
-    <div class="row mt-5">
-        <div class="col-md-2">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>127</h3>
-                    <p>Kullanıcı</p>
+<div class="container mt-5">
+    <div style="margin-bottom: 40px;">
+        <h1 style="font-size: 2.5rem; font-weight: 800; color: #6b5b95; margin-bottom: 10px;">
+            <i class="fas fa-chart-bar"></i> Yönetici Paneli
+        </h1>
+        <p style="font-size: 1.1rem; color: #666; margin: 0;">Tüm sistem yönetimini yapın</p>
+    </div>
+
+    <div class="row g-3 mb-5">
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm" style="border-left: 4px solid #4a5fd8;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #4a5fd8;">{{ total_users }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Kullanıcı</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-2">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>45</h3>
-                    <p>Stajyer</p>
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm" style="border-left: 4px solid #11998e;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #11998e;">{{ total_stajyers }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Stajyer</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-2">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>12</h3>
-                    <p>Şirket</p>
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm" style="border-left: 4px solid #f39c12;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #f39c12;">{{ total_companies }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Şirket</p>
                 </div>
             </div>
         </div>
-        <div class="col-md-2">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>89</h3>
-                    <p>Staj</p>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="card">
-                <div class="card-body text-center">
-                    <h3>523</h3>
-                    <p>Aktivite</p>
+        <div class="col-md-3 col-sm-6">
+            <div class="card border-0 shadow-sm" style="border-left: 4px solid #27ae60;">
+                <div class="card-body text-center py-4">
+                    <h2 style="color: #27ae60;">{{ total_activities }}</h2>
+                    <p style="color: #666; margin: 0;">Toplam Aktivite</p>
                 </div>
             </div>
         </div>
     </div>
 
-    <div class="row mt-5">
-        <div class="col-md-4">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Aktivite Durumları</h5>
-                    <p><span class="badge bg-warning">45 Beklemede</span></p>
-                    <p><span class="badge bg-success">412 Onaylandı</span></p>
-                    <p><span class="badge bg-danger">66 Reddedildi</span></p>
-                </div>
-            </div>
+    <div class="card mb-5 border-0 shadow-sm" style="border-top: 4px solid #6b5b95;">
+        <div class="card-header" style="background: #6b5b95; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-users"></i> Stajyer Bazlı Aktivite Durumu</h5>
         </div>
-        <div class="col-md-8">
-            <div class="card">
-                <div class="card-body">
-                    <h5>Son Aktiviteler</h5>
-                    <table class="table table-sm">
-                        <thead>
-                            <tr>
-                                <th>Stajyer</th>
-                                <th>Şirket</th>
-                                <th>Tarih</th>
-                                <th>Durum</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>Ahmet Özdemir</td>
-                                <td>TechCorp</td>
-                                <td>18.04.2024</td>
-                                <td><span class="badge bg-warning">Beklemede</span></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead style="background: #6b5b95; color: white;">
+                        <tr>
+                            <th>Stajyer</th>
+                            <th>Şirket</th>
+                            <th>Toplam</th>
+                            <th>Onaylanan</th>
+                            <th>Reddedilen</th>
+                            <th>Bekleyen</th>
+                            <th>Durum</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for s in stajyer_stats %}
+                        <tr>
+                            <td><strong>{{ s.stajyer_adi }}</strong></td>
+                            <td>{{ s.sirket_adi }}</td>
+                            <td><span class="badge bg-secondary">{{ s.total }}</span></td>
+                            <td><span class="badge bg-success">{{ s.approved }}</span></td>
+                            <td><span class="badge bg-danger">{{ s.rejected }}</span></td>
+                            <td><span class="badge bg-warning text-dark">{{ s.pending }}</span></td>
+                            <td><span class="badge bg-success">{% if s.durum == "active" %}Aktif{% else %}{{ s.durum }}{% endif %}</span></td>
+                            <td>
+                                <a href="/admin/activities?stajyer_id={{ s.stajyer_id }}" class="btn btn-sm" style="background: #6b5b95; color: white;">
+                                    <i class="fas fa-eye"></i> Detaylar
+                                </a>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="8" class="text-center text-muted py-4">Henüz staj ataması yok.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
             </div>
         </div>
     </div>
 
-    <div class="row mt-5">
-        <div class="col-md-12">
-            <a href="/admin/stajyers" class="btn btn-primary">Stajyerleri Gör</a>
-            <a href="/admin/companies" class="btn btn-info">Şirketleri Gör</a>
-            <a href="/admin/activities" class="btn btn-warning">Aktiviteleri Yönet</a>
+    <div class="card mb-5 border-0 shadow-sm" style="border-top: 4px solid #4a5fd8;">
+        <div class="card-header" style="background: #4a5fd8; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-link"></i> Yeni Staj Ataması Oluştur</h5>
+        </div>
+        <div class="card-body">
+            <form action="/admin/internship/create" method="POST">
+                <div class="row g-3">
+                    <div class="col-md-3">
+                        <label class="form-label" style="font-weight: 600;">Stajyer</label>
+                        <select name="stajyer_id" class="form-select" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                            <option value="">-- Seç --</option>
+                            {% for stajyer in stajyers %}
+                            <option value="{{ stajyer.id }}">{{ stajyer.full_name }} ({{ stajyer.user.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label class="form-label" style="font-weight: 600;">Şirket</label>
+                        <select name="company_id" class="form-select" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                            <option value="">-- Seç --</option>
+                            {% for company in companies %}
+                            <option value="{{ company.id }}">{{ company.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label" style="font-weight: 600;">Başlangıç</label>
+                        <input type="text" placeholder="GG.AA.YYYY" name="start_date" class="form-control" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-2">
+                        <label class="form-label" style="font-weight: 600;">Bitiş</label>
+                        <input type="text" placeholder="GG.AA.YYYY" name="end_date" class="form-control" style="border-radius: 8px; border: 2px solid #e0e0e0;" required>
+                    </div>
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn w-100" style="background: #4a5fd8; color: white; font-weight: 600; border-radius: 8px; border: none;">Oluştur</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card mb-5 border-0 shadow-sm" style="border-top: 4px solid #6b5b95;">
+        <div class="card-header" style="background: #6b5b95; color: white; border: none;">
+            <h5 class="mb-0"><i class="fas fa-list"></i> Mevcut Staj Atamaları</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead style="background: #6b5b95; color: white;">
+                        <tr>
+                            <th>Stajyer</th>
+                            <th>Şirket</th>
+                            <th>Başlangıç</th>
+                            <th>Bitiş</th>
+                            <th>Durum</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for internship in internships %}
+                        <tr>
+                            <td>{{ internship.stajyer.full_name }}</td>
+                            <td>{{ internship.company.name }}</td>
+                            <td>{{ internship.start_date.strftime("%d.%m.%Y") if internship.start_date else "-" }}</td>
+                            <td>{{ internship.end_date.strftime("%d.%m.%Y") if internship.end_date else "-" }}</td>
+                            <td><span class="badge bg-success">{% if internship.status == "active" %}Aktif{% else %}{{ internship.status }}{% endif %}</span></td>
+                            <td>
+                                <button class="btn btn-sm btn-warning me-1"
+                                    data-id="{{ internship.id }}"
+                                    data-stajyer="{{ internship.stajyer_id }}"
+                                    data-company="{{ internship.company_id }}"
+                                    data-start="{{ internship.start_date.strftime('%Y-%m-%d') if internship.start_date else '' }}"
+                                    data-end="{{ internship.end_date.strftime('%Y-%m-%d') if internship.end_date else '' }}"
+                                    onclick="duzenleModu(this)">
+                                    <i class="fas fa-edit"></i> Düzenle
+                                </button>
+                                <form method="POST" action="/admin/internship/{{ internship.id }}/delete" style="display:inline;">
+                                    <button type="submit" class="btn btn-sm btn-danger"
+                                        onclick="return confirm('Bu staj atamasını silmek istediğinize emin misiniz?')">
+                                        <i class="fas fa-trash"></i> Sil
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">Henüz staj ataması yok.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="duzenleModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header" style="background: #6b5b95; color: white;">
+                    <h5 class="modal-title">Staj Ataması Düzenle</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <form id="duzenleForm" method="POST">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Stajyer</strong></label>
+                            <select id="modal_stajyer" name="stajyer_id" class="form-select" required>
+                                {% for stajyer in stajyers %}
+                                <option value="{{ stajyer.id }}">{{ stajyer.full_name }} ({{ stajyer.user.email }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Şirket</strong></label>
+                            <select id="modal_company" name="company_id" class="form-select" required>
+                                {% for company in companies %}
+                                <option value="{{ company.id }}">{{ company.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Başlangıç</strong></label>
+                            <input type="text" placeholder="GG.AA.YYYY" name="start_date" id="modal_start" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Bitiş</strong></label>
+                            <input type="text" placeholder="GG.AA.YYYY" name="end_date" id="modal_end" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">İptal</button>
+                        <button type="submit" class="btn" style="background: #6b5b95; color: white;">Kaydet</button>
+                    </div>
+                </form>
+            </div>
         </div>
     </div>
 </div>
+
+<style>
+.card { border-radius: 12px !important; transition: all 0.3s ease !important; }
+.card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.15) !important; }
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+function duzenleModu(btn) {
+    document.getElementById('duzenleForm').action = '/admin/internship/' + btn.dataset.id + '/edit';
+    document.getElementById('modal_stajyer').value = btn.dataset.stajyer;
+    document.getElementById('modal_company').value = btn.dataset.company;
+    const startParts = btn.dataset.start.split('-');
+    const endParts = btn.dataset.end.split('-');
+    document.getElementById('modal_start').value = startParts.length === 3 ? startParts.reverse().join('.') : btn.dataset.start;
+    document.getElementById('modal_end').value = endParts.length === 3 ? endParts.reverse().join('.') : btn.dataset.end;
+    new bootstrap.Modal(document.getElementById('duzenleModal')).show();
+}
+</script>
 {% endblock %}

@@ -5,8 +5,36 @@
 {% block content %}
 <div class="container">
     <h1>Katılım Kaydı</h1>
+    <p class="mb-4"><strong>Şirket:</strong> {{ company.name }}</p>
     
     <div class="row mt-5">
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ total_records }}</h3>
+                    <p>Toplam Kayıt</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ total_present }}</h3>
+                    <p>Katılım Var</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ total_hours }}</h3>
+                    <p>Toplam Saat</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
         <div class="col-md-12">
             <a href="#" class="btn btn-primary mb-3">Katılım Ekle</a>
             
@@ -21,20 +49,25 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for attendance in attendances %}
                     <tr>
-                        <td>Ahmet Özdemir</td>
-                        <td>18.04.2024</td>
-                        <td><span class="badge bg-success">Evet</span></td>
-                        <td>8</td>
-                        <td>Erken gitti</td>
+                        <td>{{ attendance.internship.stajyer.full_name }}</td>
+                        <td>{{ attendance.date.strftime("%d.%m.%Y") }}</td>
+                        <td>
+                            {% if attendance.attended %}
+                                <span class="badge bg-success">Evet</span>
+                            {% else %}
+                                <span class="badge bg-danger">Hayır</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ attendance.hours_worked if attendance.hours_worked is not none else "-" }}</td>
+                        <td>{{ attendance.notes or "-" }}</td>
                     </tr>
+                    {% else %}
                     <tr>
-                        <td>Fatih Kaplan</td>
-                        <td>18.04.2024</td>
-                        <td><span class="badge bg-danger">Hayır</span></td>
-                        <td>-</td>
-                        <td>Hastalık</td>
+                        <td colspan="5" class="text-center">Katılım kaydı bulunamadı.</td>
                     </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

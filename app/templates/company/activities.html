@@ -4,9 +4,45 @@
 
 {% block content %}
 <div class="container">
-    <h1>Beklemede Aktiviteler</h1>
+    <h1>Şirket Aktiviteleri</h1>
+    <p class="mb-4"><strong>Şirket:</strong> {{ company.name }}</p>
     
     <div class="row mt-5">
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ total_activities }}</h3>
+                    <p>Toplam Aktivite</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ pending_count }}</h3>
+                    <p>Beklemede</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ approved_count }}</h3>
+                    <p>Onaylandı</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card">
+                <div class="card-body text-center">
+                    <h3>{{ rejected_count }}</h3>
+                    <p>Reddedildi</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-4">
         <div class="col-md-12">
             <a href="#" class="btn btn-primary mb-3">Yeni Aktivite Ekle</a>
             
@@ -21,26 +57,27 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for activity in activities %}
                     <tr>
-                        <td>Ahmet Özdemir</td>
-                        <td>18.04.2024</td>
-                        <td>Database tasarlandı</td>
-                        <td>Backend</td>
+                        <td>{{ activity.internship.stajyer.full_name }}</td>
+                        <td>{{ activity.date.strftime("%d.%m.%Y") }}</td>
+                        <td>{{ activity.activity_description }}</td>
+                        <td>{{ activity.category }}</td>
                         <td>
-                            <button class="btn btn-sm btn-success">Onayla</button>
-                            <button class="btn btn-sm btn-danger">Reddet</button>
+                            {% if activity.status == "pending" %}
+                                <span class="badge bg-warning">Beklemede</span>
+                            {% elif activity.status == "approved" %}
+                                <span class="badge bg-success">Onaylandı</span>
+                            {% else %}
+                                <span class="badge bg-danger">Reddedildi</span>
+                            {% endif %}
                         </td>
                     </tr>
+                    {% else %}
                     <tr>
-                        <td>Fatih Kaplan</td>
-                        <td>17.04.2024</td>
-                        <td>UI tasarımı yapıldı</td>
-                        <td>Frontend</td>
-                        <td>
-                            <button class="btn btn-sm btn-success">Onayla</button>
-                            <button class="btn btn-sm btn-danger">Reddet</button>
-                        </td>
+                        <td colspan="5" class="text-center">Aktivite kaydı bulunamadı.</td>
                     </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

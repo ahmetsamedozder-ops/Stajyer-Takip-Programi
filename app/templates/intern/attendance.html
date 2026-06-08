@@ -5,12 +5,13 @@
 {% block content %}
 <div class="container">
     <h1>Katılım Kaydım</h1>
+    <p class="mb-4"><strong>Stajyer:</strong> {{ stajyer.full_name }}</p>
     
     <div class="row mt-5">
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>45</h3>
+                    <h3>{{ total_days }}</h3>
                     <p>Çalışılan Gün</p>
                 </div>
             </div>
@@ -18,7 +19,7 @@
         <div class="col-md-3">
             <div class="card">
                 <div class="card-body text-center">
-                    <h3>360</h3>
+                    <h3>{{ total_hours }}</h3>
                     <p>Çalışılan Saat</p>
                 </div>
             </div>
@@ -37,12 +38,24 @@
                     </tr>
                 </thead>
                 <tbody>
+                    {% for attendance in attendances %}
                     <tr>
-                        <td>18.04.2024</td>
-                        <td>TechCorp</td>
-                        <td><span class="badge bg-success">Evet</span></td>
-                        <td>8</td>
+                        <td>{{ attendance.date.strftime("%d.%m.%Y") }}</td>
+                        <td>{{ attendance.internship.company.name }}</td>
+                        <td>
+                            {% if attendance.attended %}
+                                <span class="badge bg-success">Evet</span>
+                            {% else %}
+                                <span class="badge bg-danger">Hayır</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ attendance.hours_worked if attendance.hours_worked is not none else "-" }}</td>
                     </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="4" class="text-center">Katılım kaydı bulunamadı.</td>
+                    </tr>
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

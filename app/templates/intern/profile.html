@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Profil Düzenle{% endblock %}
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm" style="border-top: 4px solid #6b5b95;">
+                <div class="card-header" style="background: #6b5b95; color: white;">
+                    <h4 class="mb-0">Profil Bilgileri</h4>
+                </div>
+                <div class="card-body p-5">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Email (Değiştirilemez)</strong></label>
+                            <input type="email" class="form-control" value="{{ current_user.email }}" disabled style="background: #f8f9fa;">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Ad Soyad</strong></label>
+                            <input type="text" name="full_name" class="form-control" value="{{ stajyer.full_name or '' }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Öğrenci No</strong></label>
+                            <input type="text" name="student_id" class="form-control" value="{{ stajyer.student_id or '' }}" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label"><strong>Üniversite</strong></label>
+                            <input type="text" name="university" class="form-control" value="{{ stajyer.university or '' }}" required>
+                        </div>
+                        <button type="submit" class="btn w-100 mb-2" style="background: #6b5b95; color: white; font-weight: 600;">Kaydet</button>
+                        <a href="/stajyer/dashboard" class="btn btn-secondary w-100 mb-3">Vazgeç</a>
+                        <hr>
+                        <a href="#" onclick="if(confirm('Hesabınız silinecek. Emin misiniz?')){window.location.href='/auth/delete-account'}" class="btn btn-outline-danger w-100">
+                            <i class="fas fa-trash"></i> Hesabımı Sil
+                        </a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
